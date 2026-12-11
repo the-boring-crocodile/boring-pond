@@ -179,9 +179,9 @@ def status_hits(repo: Path) -> list[str]:
 
 # Keep these pins at the published release when source versions advance.
 RELEASES = {
-    "crocodile": "0.5.0", "pirates": "0.4.0", "pondnt": "0.3.0",
-    "canvas": "0.3.0", "knowledge": "0.3.0", "fishmarket": "0.2.0",
-    "sourcecache-d365": "0.2.0", "mcp-ferry": "0.2.0",
+    "crocodile": "0.5.1", "pirates": "0.4.1", "pondnt": "0.3.1",
+    "canvas": "0.3.1", "knowledge": "0.3.1", "fishmarket": "0.2.1",
+    "sourcecache-d365": "0.2.1", "mcp-ferry": "0.2.1",
 }
 RECIPE_COMPONENTS = {
     ("boring-pond", "docs/getting-started.md"): "crocodile",

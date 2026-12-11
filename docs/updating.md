@@ -24,20 +24,31 @@ upgrade notes. The names follow these patterns:
 | Services | [boring-services](https://github.com/the-boring-crocodile/boring-services/releases) | `SERVICE-vX.Y.Z` | `boring-SERVICE-X.Y.Z-linux-x86_64.tar.gz` |
 | Common | [boring-pond-common](https://github.com/the-boring-crocodile/boring-pond-common/releases) | `vX.Y.Z` | wheels and `SHA256SUMS`; for development only |
 
-The services' tag names are `canvas`, `knowledge`, `fishmarket`,
-`sourcecache-d365` and `mcp-ferry`. A Linux site never installs Common by
-hand: each archive carries the Common packages it was built with, pinned by
-hash in its `requirements.lock`.
+Canvas, Knowledge, Fishmarket, D365 Sourcecache, MCP Ferry and Tunnel use
+the Linux archive pattern above. Fishmarket also has a Windows x86_64
+wheel-set ZIP under the `fishmarket-vX.Y.Z` release. Standalone Tender ships as a ZIP for Linux
+or Windows x86_64 under the tag `mcp-tender-vX.Y.Z`. See the
+[Tender installation guide](https://github.com/the-boring-crocodile/boring-services/blob/main/mcp-tender/README.md).
+The Linux releases carry their required Common wheels.
 
-The 0.5 family release set pairs Common 0.8.0, Crocodile 0.5.0 and Pirates
-0.4.0 with Canvas and Knowledge 0.3.0, Fishmarket, Sourcecache and MCP Ferry
-0.2.0, Boring Tunnel 0.1.0 and pondNT 0.3.0. Read each selected release's
-notes and requirements before updating.
+| December release | Version |
+|---|---|
+| Common | 0.8.1 |
+| Crocodile | 0.5.1 |
+| Pirates | 0.4.1 |
+| pondNT, Canvas, Knowledge | 0.3.1 |
+| Fishmarket, D365 Sourcecache, MCP Ferry | 0.2.1 |
+| Tunnel | 0.1.1 |
+| Standalone Tender (first release) | 0.1.0 |
+
+Before updating Ferry, review backend tool filters and writer grants. A backend
+without a filter exposes every tool the server advertises.
 
 Earlier published combinations and their evidence are recorded below.
 
 | Recorded combination | Common | Scope of evidence |
 |---|---|---|
+| Crocodile 0.5.0 + Pirates 0.4.0 + pondNT, Canvas and Knowledge 0.3.0 + Fishmarket, D365 Sourcecache and MCP Ferry 0.2.0 + Tunnel 0.1.0 | 0.8.0 | November 19 family release. Each component's CHANGELOG records its upgrade steps and verification. |
 | Crocodile 0.4.21 + Pirates 0.3.11 + Canvas 0.2.20, Knowledge 0.2.16, Fishmarket 0.1.15, Sourcecache 0.1.19, Ferry 0.1.5 | 0.7.13 | Linux deploy smoke/registration and provider calls; each component's CHANGELOG describes its release |
 | pondNT 0.2.10 + the preceding row's service versions | 0.7.13 | Native Windows suites, installer journey and live D365 checks of its last candidate, which differs only in version numbers; see pondNT's [evidence](https://github.com/the-boring-crocodile/boring-pondnt/blob/main/docs/EVIDENCE.md) |
 
@@ -104,10 +115,10 @@ runtime updates are already complete.
 Read the releases' compatibility and data-change notes before scheduling
 the interruption. Then download each artifact on the host, check it, and
 unpack it, as root, into a folder only root can write. The example uses
-Crocodile 0.5.0, Pirates 0.4.0 and Canvas 0.3.0. Run this and the next two
+Crocodile 0.5.1, Pirates 0.4.1 and Canvas 0.3.1. Run this and the next two
 steps in the same shell.
 
-    CROCODILE=0.5.0 PIRATES=0.4.0 CANVAS=0.3.0
+    CROCODILE=0.5.1 PIRATES=0.4.1 CANVAS=0.3.1
     (
         set -eu
         gh=https://github.com/the-boring-crocodile
@@ -133,9 +144,8 @@ a build left behind. The components need not share a version number.
 
 ## 2. Check the runtime pair before changing it
 
-Run the read-only preflight for the Crocodile first. Pirates 0.4 requires
-Crocodile 0.5, so its check refuses until the Crocodile is updated; it runs in
-step 3, between the two deploys. Services have their own
+Run the read-only preflight for the Crocodile first. The Pirates preflight
+runs between the two deploys so it sees the updated controller. Services have their own
 backup/edit/check/deploy sequence below: older services reject the new proxy
 key, so their edit belongs immediately before their update.
 
@@ -156,9 +166,10 @@ or data-compatibility refusal.
 
 ## 3. Deploy one part at a time
 
-Crocodile 0.5 and Pirates 0.4 must be updated together in one maintenance
-window. Keep Pirate work stopped until both updates complete; there is no
-supported mixed-version window. When the releases' requirements allow it,
+Update Crocodile and Pirates in one maintenance window and keep Pirate
+work stopped until both complete. The version ranges cover earlier patches.
+The new foreground service budget needs the matching Common build in
+workers and registered services, including both ends of a Tender line. When the releases' requirements allow it,
 update the Crocodile first: Pirates register with it and service checks reach
 it, so their checks then see the new controller.
 
