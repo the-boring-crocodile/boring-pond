@@ -21,10 +21,10 @@ Replace PROXY_IP with the proxy address the container uses. For another
 service or a customized network, use its actual subnet. On a default-deny
 host, the first deploy stops at the reach check until this path is open.
 
-After unpacking Knowledge 0.3.0, replace the example domain with yours.
+After unpacking Knowledge 0.3.1, replace the example domain with yours.
 
 ```bash
-V=0.3.0
+V=0.3.1
 sudo "/root/releases/boring-knowledge-$V/deploy" --install --url https://crocodile-url.example.test/services/knowledge/mcp --callers pond=writer
 ```
 

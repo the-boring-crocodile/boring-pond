@@ -29,7 +29,7 @@ Inspect a failed unit before continuing if systemd reports degraded.
 
 ## Install one Pond inside
 
-Download the Crocodile 0.5.0 archive and its checksum from its
+Download the Crocodile 0.5.1 archive and its checksum from its
 [release page](https://github.com/the-boring-crocodile/boring-crocodile/releases).
 Verify the checksum and read that release's instructions. In the directory
 holding the verified archive, run the following block.
@@ -37,7 +37,7 @@ holding the verified archive, run the following block.
 ```bash
 (
     set -eu
-    V=0.5.0
+    V=0.5.1
     f=boring-crocodile-$V-linux-x86_64.tar.gz
     sudo docker cp "$f" pond:/releases/
     sudo docker exec pond sh -c "cd /releases && tar xzf $f && install -d -m 0755 /opt/boring-crocodile && ./boring-crocodile-$V/deploy --no-backup"

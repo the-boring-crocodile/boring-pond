@@ -167,7 +167,9 @@ replace the independent controller proof required by the Pirate.
   configuration.
 - A Pirate sends assignments and the file/tool results it uses to its
   configured model provider. Its `view_image` sends the original image bytes,
-  including embedded EXIF/GPS metadata. The Crocodile's `file_read_image`
+  including embedded EXIF/GPS metadata. OpenAI background requests and
+  Anthropic Message Batches can retain submitted content temporarily at the
+  provider so the Pirate can collect the result. The Crocodile's `file_read_image`
   instead returns a pixel-only preview with metadata removed.
 - To recognize Claude and ChatGPT, the Crocodile fetches their published
   client descriptions from `claude.ai` and `chatgpt.com` (configurable).
