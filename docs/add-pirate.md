@@ -21,7 +21,7 @@ Finish or stop affected assignments before starting.
 ## Download and install
 
 On x86_64 Linux with systemd, glibc 2.39 or newer and Python 3.12+ for deploy,
-use the Pirates 0.4.0 archive from the
+use the Pirates 0.4.1 archive from the
 [Pirates releases page](https://github.com/the-boring-crocodile/boring-pirates/releases).
 To add another Pirate, use the installed release's deploy executable and
 skip the download. At the default HOME it is
@@ -32,7 +32,7 @@ Ponds and provider settings, then rerun it with `--install` in place of
 ```bash
 (
     set -eu
-    V=0.4.0
+    V=0.4.1
     f=boring-pirates-$V-linux-x86_64.tar.gz
     u=https://github.com/the-boring-crocodile/boring-pirates/releases/download/v$V
     mkdir -p ~/Downloads

@@ -36,14 +36,14 @@ getconf GNU_LIBC_VERSION
 python3 --version
 ```
 
-Read the notes for Crocodile 0.5.0 on the
+Read the notes for Crocodile 0.5.1 on the
 [Crocodile releases page](https://github.com/the-boring-crocodile/boring-crocodile/releases).
 Run the download and checksum block in one Bash shell.
 
 ```bash
 (
     set -eu
-    V=0.5.0
+    V=0.5.1
     f=boring-crocodile-$V-linux-x86_64.tar.gz
     u=https://github.com/the-boring-crocodile/boring-crocodile/releases/download/v$V
     mkdir -p ~/Downloads

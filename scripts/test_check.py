@@ -300,6 +300,9 @@ class ReleasePlaceholderTests(unittest.TestCase):
     """Download recipes identify the published component and version."""
 
     def setUp(self):
+        self.enterContext(patch.dict(docs.RELEASES, {
+            'crocodile': '0.5.0', 'mcp-ferry': '0.2.0', 'canvas': '0.3.0', 'pondnt': '0.3.0',
+        }))
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.repo = Path(self.temp.name) / 'boring-pond'
